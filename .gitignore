@@ -1,0 +1,11 @@
+# .NET
+backend/**/bin/
+backend/**/obj/
+*.user
+*.suo
+*.vs/
+
+# Node / UniApp
+front/**/node_modules/
+front/**/unpackage/dist/build/
+front/**/unpackage/dist/dev/

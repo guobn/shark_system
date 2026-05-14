@@ -1,0 +1,18 @@
+{
+  "name": "PreFoodTraceabilitySystem",
+  "appid": "__UNI__PREFOODTRACE",
+  "description": "基于区块链的预制菜溯源系统前端",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "vueVersion": "3",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true
+  },
+  "h5": {
+    "title": "基于区块链的预制菜溯源系统"
+  },
+  "mp-weixin": {
+    "appid": ""
+  }
+}

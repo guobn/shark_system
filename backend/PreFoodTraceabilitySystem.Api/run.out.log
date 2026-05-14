@@ -1,0 +1,53 @@
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (23ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (20ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [MigrationId], [ProductVersion]
+      FROM [__EFMigrationsHistory]
+      ORDER BY [MigrationId];
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (17ms) [Parameters=[@___options_Account_0='?' (Size = 50)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [u].[Id], [u].[Account], [u].[CreatedAt], [u].[IsActive], [u].[PasswordHash], [u].[Role], [u].[UpdatedAt], [u0].[Id], [u0].[Address], [u0].[AvatarUrl], [u0].[CompanyName], [u0].[ContactPerson], [u0].[CreatedAt], [u0].[Email], [u0].[Gender], [u0].[Name], [u0].[PhoneNumber], [u0].[Role], [u0].[SocialCreditCode], [u0].[UpdatedAt], [u0].[UserAccountId]
+      FROM [UserAccounts] AS [u]
+      LEFT JOIN [UserProfiles] AS [u0] ON [u].[Id] = [u0].[UserAccountId]
+      WHERE [u].[Account] = @___options_Account_0
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5013
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\预制菜溯源系统\PreFoodTraceabilitySystem\backend\PreFoodTraceabilitySystem.Api
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__id_0='?' (DbType = Guid), @__userId_Value_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [p].[Id], [p].[CreatedAt], [p].[DataHash], [p].[LastUpdateTime], [p].[OnChainStatus], [p].[OnChainTime], [p].[ProducerAccount], [p].[ProducerUserId], [p].[ProductName], [p].[ProductSpecification], [p].[ProductionBatchNumber], [p].[ProductionDate], [p].[ProductionQuantity], [p].[SourceRawMaterialBatchNumber], [p].[SourceStockId], [p].[Status], [p].[TxHash], [p].[UpdatedAt], [p0].[Id], [p0].[ActualInboundQuantity], [p0].[CreatedAt], [p0].[EquipmentInfo], [p0].[InboundTime], [p0].[OperatorName], [p0].[ProcessFlow], [p0].[ProcessTime], [p0].[ProductBatchId], [p0].[ProductionEnvironment], [p0].[QualityInspectionReport], [p0].[UpdatedAt]
+      FROM [ProductBatches] AS [p]
+      LEFT JOIN [ProductProcessInfos] AS [p0] ON [p].[Id] = [p0].[ProductBatchId]
+      WHERE [p].[Id] = @__id_0 AND [p].[ProducerUserId] = @__userId_Value_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Size = 100), @p2='?' (Size = 50), @p3='?' (DbType = DateTime2), @p4='?' (Size = 500), @p5='?' (DbType = DateTime2), @p6='?' (Size = 50), @p7='?' (DbType = Int32), @p8='?' (Size = 50), @p13='?' (DbType = Guid), @p9='?' (Size = 128), @p10='?' (DbType = DateTime2), @p11='?' (DbType = Int32), @p12='?' (DbType = DateTime2), @p14='?' (DbType = Guid), @p15='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p16='?' (DbType = DateTime2), @p17='?' (Size = 300), @p18='?' (DbType = DateTime2), @p19='?' (Size = 100), @p20='?' (Size = 500), @p21='?' (DbType = DateTime2), @p22='?' (DbType = Guid), @p23='?' (Size = 300), @p24='?' (Size = 500), @p25='?' (DbType = DateTime2), @p26='?' (DbType = Guid), @p27='?' (Size = 100), @p28='?' (Size = 50), @p29='?' (Size = 128), @p30='?' (Size = 4000), @p31='?' (Size = 100), @p32='?' (Size = 50), @p33='?' (DbType = DateTime2), @p34='?' (DbType = Int32), @p35='?' (DbType = DateTime2), @p36='?' (Size = 50), @p37='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [AuditRecords] ([Id], [BusinessId], [BusinessType], [CreatedAt], [ReviewComment], [ReviewedAt], [ReviewedByAccount], [Status], [SubmittedByAccount])
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8);
+      UPDATE [ProductBatches] SET [DataHash] = @p9, [LastUpdateTime] = @p10, [Status] = @p11, [UpdatedAt] = @p12
+      OUTPUT 1
+      WHERE [Id] = @p13;
+      INSERT INTO [ProductProcessInfos] ([Id], [ActualInboundQuantity], [CreatedAt], [EquipmentInfo], [InboundTime], [OperatorName], [ProcessFlow], [ProcessTime], [ProductBatchId], [ProductionEnvironment], [QualityInspectionReport], [UpdatedAt])
+      VALUES (@p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25);
+      INSERT INTO [TraceEvents] ([Id], [BusinessId], [BusinessType], [DataHash], [EventDataJson], [EventName], [EventType], [LastUpdateTime], [OnChainStatus], [OnChainTime], [OperatorAccount], [TxHash])
+      VALUES (@p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37);
